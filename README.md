@@ -45,7 +45,7 @@ After that, `git pull` in `~/.config/mise` and run `mise bootstrap` to apply cha
 
 ## Not in this repo (per machine)
 
-- `~/.gitconfig.local`, `~/.ssh/config.local`: internal hosts (e.g. a company GitLab) — kept out because this repo is public.
+- `~/.gitconfig.local`, `~/.ssh/config.local`, `~/.zshrc.local`: internal hosts and accounts (e.g. a company GitLab) — kept out because this repo is public.
 - SSH keys: stored in 1Password and served by its SSH agent (1Password → Settings → Developer → "Use the SSH agent").
   The personal public key is in `home/ssh/` and linked by `personal`. On a work Mac, export the work public key
   from 1Password to `~/.ssh/id_ed25519.pub` (used only to pick the key per host).

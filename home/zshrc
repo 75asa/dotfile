@@ -86,3 +86,6 @@ eval "$(uvx --generate-shell-completion zsh)"
 
 # mise
 eval "$(mise activate zsh)"
+
+# マシン固有の設定（リポジトリ管理外）
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
