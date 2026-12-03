@@ -12,7 +12,7 @@ pnpm = "10"
 rust = "latest"
 go = "latest"
 uv = "latest"
-"npm:@mermaid-js/mermaid-cli" = "latest"
+"npm:@mermaid-js/mermaid-cli" = { version = "latest", trust_policy_excludes = ["chromium-bidi@157.0.8090-0"] }
 "npm:commitizen" = "latest"
 "npm:czg" = "latest"
 "npm:takt" = "latest"

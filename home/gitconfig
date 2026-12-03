@@ -2,8 +2,28 @@
 [include]
 	path = ~/.gitconfig-user
 # work の Mac でも 75asa のリポジトリは個人のアカウントでコミットする
+# 置き場所で判定: ghq の 75asa 配下と、この dotfiles 自身（~/.config/mise）
 [includeIf "gitdir:~/ghq/github.com/75asa/"]
 	path = ~/.gitconfig-personal
+[includeIf "gitdir:~/.config/mise/"]
+	path = ~/.gitconfig-personal
+# リモートで判定: 75asa のリポジトリならどこに clone しても個人のアカウント
+[includeIf "hasconfig:remote.*.url:https://github.com/75asa/**"]
+	path = ~/.gitconfig-personal
+[includeIf "hasconfig:remote.*.url:git@github.com:75asa/**"]
+	path = ~/.gitconfig-personal
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/75asa/**"]
+	path = ~/.gitconfig-personal
+[includeIf "hasconfig:remote.*.url:git@github-personal:75asa/**"]
+	path = ~/.gitconfig-personal
+# 75asa のリポジトリは clone の時から個人の GitHub アカウントで通信する
+# SSH: 個人の鍵だけを使う Host github-personal（~/.ssh/config）に向ける
+[url "git@github-personal:75asa/"]
+	insteadOf = git@github.com:75asa/
+	insteadOf = ssh://git@github.com/75asa/
+# HTTPS: gh に 75asa のトークンを出させる（gh auth login で 75asa を追加しておく）
+[credential "https://github.com/75asa/"]
+	username = 75asa
 [ghq]
 	root = ~/ghq
 [init]

@@ -3,6 +3,7 @@
 
 [tools]
 "npm:aws-azure-login" = "latest"
+"npm:firebase-tools" = "latest"
 
 [bootstrap.packages]
 "brew:glab" = "latest"
@@ -14,3 +15,4 @@
 [dotfiles]
 "~/.gitconfig-user" = { source = "home/gitconfig-work" }
 "~/.ssh/config" = { source = "home/ssh/config", mode = "copy" }
+"~/.ssh/id_ed25519_personal.pub" = { source = "home/ssh/id_ed25519_personal.pub" }
