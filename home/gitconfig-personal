@@ -1,3 +1,17 @@
 [user]
 	name = 75asa
-	email = 75asa@users.noreply.github.com
+	# アカウントの noreply（ID 付き）。署名の Verified にはアカウントに紐づくメールが要る
+	email = 35181442+75asa@users.noreply.github.com
+	# 署名に使う鍵（公開鍵で指定。秘密鍵は 1Password）
+	signingkey = ~/.ssh/id_ed25519_personal.pub
+# コミットとタグを SSH 鍵で署名する（1Password が署名する）
+# GitHub 側で同じ鍵を Signing Key としても登録しておく
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+	allowedSignersFile = ~/.ssh/allowed_signers
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
